@@ -1,6 +1,6 @@
-# Index of Work
+# Wunderkammer
 
-An [Astro](https://astro.build) template for labs, studios and independent builders. Your projects sit in very large type, one lit at a time. Behind them, the whole screen shows a live picture of what that project does. Each project can have its own page, generated from one Markdown file.
+An [Astro](https://astro.build) template for labs, studios and independent builders. A Wunderkammer was a cabinet of curiosities: one person's collection, shown piece by piece. This template does that for your projects. They sit in very large type, one lit at a time, and behind them the whole screen shows a live picture of what that project does. Each project can have its own page, generated from one Markdown file.
 
 ![The homepage of the template, with the example projects](docs/screenshot.png)
 
@@ -12,7 +12,7 @@ An [Astro](https://astro.build) template for labs, studios and independent build
 ## Start
 
 ```bash
-npm create astro@latest -- --template UlviShukurzade/astro-index-of-work
+npm create astro@latest -- --template UlviShukurzade/astro-wunderkammer
 cd <your-folder>
 npm run dev
 ```
