@@ -1,0 +1,47 @@
+/* Theme and base styles for every page.
+   Change the colours and fonts here: the live pictures read the same variables. */
+:root {
+  --bg: #0b0b0c;          /* page background */
+  --ink: #f2f2ee;         /* text */
+  --acc: #ff4d1a;         /* accent: numbers, live dots, highlights */
+  --field: #c4c4be;       /* the light half of the "network" picture */
+  --dim: rgba(242, 242, 238, 0.22);
+  --mid: rgba(242, 242, 238, 0.6);
+  --line: rgba(242, 242, 238, 0.1);
+  --gut: clamp(18px, 3.2vw, 48px);
+  --mono: "DM Mono", ui-monospace, monospace;
+  --sans: "Inter Variable", Inter, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--bg); scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+p, h1, h2, h3, ol, figure, pre { margin: 0; }
+ol { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 1px solid var(--acc); outline-offset: 6px; }
+.lbl { font: 400 11px/1.6 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--mid); }
+
+/* header bar */
+.top { position: absolute; left: 0; right: 0; top: 0; z-index: 5; display: grid; grid-template-columns: 1fr 1.3fr 1fr; align-items: start; gap: 24px; padding: 26px var(--gut); }
+.mark { font: 600 14px/1 var(--sans); letter-spacing: 0.32em; padding-top: 3px; }
+.statement { font-size: 15px; line-height: 1.5; color: var(--mid); max-width: 40ch; }
+.statement b { color: var(--ink); font-weight: 500; }
+.crumb { font: 400 11px/1.6 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--mid); padding-top: 2px; }
+.crumb a:hover { color: var(--ink); }
+.crumb b { color: var(--ink); font-weight: 400; }
+.nav { justify-self: end; display: flex; gap: 26px; align-items: baseline; font-size: 14px; }
+.nav a { color: var(--mid); transition: color 0.2s; }
+.nav a:hover { color: var(--ink); }
+.clock { font: 400 11px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); }
+
+/* the live status line under a picture */
+.readout .live { font: 400 11px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); margin-top: 12px; font-variant-numeric: tabular-nums; }
+.readout .live::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--acc); margin-right: 8px; vertical-align: 1px; animation: blink 1.6s infinite; }
+.readout .live:empty { display: none; }
+@keyframes blink { 50% { opacity: 0.25; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .readout .live::before { animation: none; }
+}

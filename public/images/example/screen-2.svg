@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+<rect width="1600" height="1000" fill="#14151a"/>
+<rect width="1600" height="84" fill="#1b1c22"/><circle cx="56" cy="42" r="10" fill="#ff4d1a"/><rect x="88" y="30" width="180" height="24" rx="6" fill="#2f3037"/>
+<rect x="620" y="24" width="360" height="36" rx="18" fill="#24252b"/><rect x="1380" y="26" width="170" height="32" rx="8" fill="#2f3037"/>
+<rect x="0" y="84" width="360" height="916" fill="#17181d"/><rect x="56" y="250" width="220" height="22" rx="5" fill="#24252b"/><rect x="56" y="314" width="180" height="22" rx="5" fill="#24252b"/><rect x="56" y="378" width="200" height="22" rx="5" fill="#24252b"/><rect x="56" y="442" width="160" height="22" rx="5" fill="#24252b"/><rect x="56" y="506" width="210" height="22" rx="5" fill="#24252b"/><rect x="56" y="570" width="220" height="22" rx="5" fill="#24252b"/><rect x="56" y="634" width="180" height="22" rx="5" fill="#24252b"/><rect x="56" y="698" width="200" height="22" rx="5" fill="#24252b"/><rect x="56" y="762" width="160" height="22" rx="5" fill="#24252b"/>
+<text x="430" y="190" font-family="Helvetica, Arial, sans-serif" font-size="44" font-weight="600" fill="#f2f2ee">Details</text>
+<rect x="430" y="250" width="980" height="34" rx="6" fill="#ff4d1a"/><rect x="430" y="336" width="804" height="34" rx="6" fill="#2a2b31"/><rect x="430" y="422" width="882" height="34" rx="6" fill="#2a2b31"/><rect x="430" y="508" width="686" height="34" rx="6" fill="#2a2b31"/><rect x="430" y="594" width="843" height="34" rx="6" fill="#ff4d1a"/><rect x="430" y="680" width="608" height="34" rx="6" fill="#2a2b31"/><rect x="430" y="766" width="980" height="34" rx="6" fill="#2a2b31"/>
+<rect x="430" y="880" width="1110" height="2" fill="#2a2b31"/>
+<text x="430" y="940" font-family="Menlo, monospace" font-size="24" letter-spacing="3" fill="#8b8b86">PLACEHOLDER · REPLACE WITH A SCREENSHOT OF YOUR PROJECT</text>
+</svg>

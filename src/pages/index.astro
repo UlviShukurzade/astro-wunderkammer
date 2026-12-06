@@ -1,0 +1,51 @@
+---
+// Homepage: the index of work. Each project is a file in src/content/projects/.
+import { getCollection } from "astro:content";
+import Site from "../layouts/Site.astro";
+import TopBar from "../components/TopBar.astro";
+import { site } from "../site.config";
+import "../styles/index.css";
+
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const pad = (n: number) => String(n).padStart(2, "0");
+const work = projects.map((p) => ({ visual: p.data.visual, caption: p.data.caption, meta: p.data.meta }));
+const longest = Math.max(...projects.map((p) => p.data.name.length));
+// with long names, the meta line moves from beside the name to the caption corner
+const longNames = longest > 11;
+---
+<Site title={site.name} description={site.description}>
+  <section class:list={["stage", { "long-names": longNames }]} aria-label="Projects">
+    <div class="visuals" aria-hidden="true">
+      {projects.map((p, i) => {
+        const v = p.data.visual;
+        if (v.type === "image") return <img data-v={i} src={v.src} alt="" />;
+        if (v.type === "video") return <video data-v={i} src={v.src} poster={v.poster} muted loop playsinline preload="metadata" />;
+        return <canvas data-v={i} />;
+      })}
+    </div>
+    <div class="shade"></div>
+    <TopBar home />
+    <div class="index" id="work" data-duration={site.indexDuration} style={`--n:${projects.length};--len:${longest}`}>
+      <div class="index-h"><span>Index of work</span><span>{pad(projects.length)} projects</span></div>
+      <ol>
+        {projects.map((p, i) => (
+          <li><a class="item" href={p.data.page ? `/${p.id}` : "#work"} data-i={i}><span class="no">{pad(i + 1)}</span><span class="name">{p.data.name}</span><span class="meta">{p.data.meta}</span><span class="bar"></span></a></li>
+        ))}
+      </ol>
+    </div>
+    <div class="readout" aria-live="off">
+      <p class="kind" id="kind"></p>
+      <p id="caption"></p>
+      <p class="live" id="live"></p>
+    </div>
+  </section>
+
+  <section class="below">
+    <div class="row" id="about"><p class="lbl">About</p><p class="about">{site.about.lead} <span>{site.about.more}</span></p></div>
+    <div class="row" id="contact"><p class="lbl">Contact</p><div><a class="email" href={`mailto:${site.contact.email}`}>{site.contact.email}</a><div class="elsewhere">{site.contact.links.map((l) => <a href={l.href}>{l.label}</a>)}</div></div></div>
+    <div class="foot"><span>{site.footer.left}</span><span>{site.footer.right}</span></div>
+  </section>
+
+  <script type="application/json" id="work-data" set:html={JSON.stringify(work)}></script>
+  <script>import "../scripts/index-of-work";</script>
+</Site>

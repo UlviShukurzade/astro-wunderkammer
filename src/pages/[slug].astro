@@ -1,0 +1,89 @@
+---
+// One page per project that has a `page` section in its file in src/content/projects/.
+import { getCollection, type CollectionEntry } from "astro:content";
+import Site from "../layouts/Site.astro";
+import TopBar from "../components/TopBar.astro";
+import { site } from "../site.config";
+import "../styles/project.css";
+
+export async function getStaticPaths() {
+  const all = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+  return all
+    .filter((p) => p.data.page)
+    .map((p) => {
+      const i = all.indexOf(p), n = (i + 1) % all.length;
+      return { params: { slug: p.id }, props: { project: p, index: i, next: all[n], nextIndex: n } };
+    });
+}
+interface Props { project: CollectionEntry<"projects">; index: number; next: CollectionEntry<"projects">; nextIndex: number }
+const { project, index, next, nextIndex } = Astro.props;
+const d = project.data, pg = d.page!, v = d.visual;
+const pad = (n: number) => String(n).padStart(2, "0");
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const code = pg.start?.code.trim() ?? "";
+const codeHtml = code.split("\n").map((line) => `<span>$</span> ${esc(line)}`).join("\n");
+---
+<Site title={`${d.name} · ${site.name}`} description={pg.description}>
+  <section class="hero" aria-label={d.name}>
+    {v.type === "image" ? <img class="visual" src={v.src} alt={v.alt} />
+      : v.type === "video" ? <video class="visual" src={v.src} poster={v.poster} muted loop playsinline autoplay aria-hidden="true" />
+      : <canvas class="visual" id="hero-visual" aria-hidden="true" />}
+    <div class="shade"></div>
+    <TopBar here={`${pad(index + 1)} ${d.name}`} />
+    <div class="hero-text">
+      <p class="meta">{pg.logo && <img src={pg.logo} alt="" width="22" height="22" />}<span class="no">{pad(index + 1)}</span><span>{pg.meta}</span></p>
+      <h1>{d.name}</h1>
+      <p class="lead">{pg.lead}</p>
+      {pg.actions.length > 0 && (
+        <div class="actions">
+          {pg.actions.map((a) => a.primary
+            ? <a class="btn" href={a.href}>{a.label}{a.href.startsWith("http") && <span aria-hidden="true">↗</span>}</a>
+            : <a class="more" href={a.href}>{a.label}</a>)}
+        </div>
+      )}
+    </div>
+    <div class="readout">
+      <p>{pg.caption}</p>
+      <p class="live" id="live"></p>
+    </div>
+  </section>
+
+  <main class="wrap">
+    {(pg.idea || pg.facts.length > 0) && (
+      <section class="idea">
+        {pg.idea && <div class="idea-grid"><p class="lbl">The idea</p><p class="big">{pg.idea.lead} <span>{pg.idea.more}</span></p></div>}
+        {pg.facts.length > 0 && <div class="facts">{pg.facts.map((f) => <div><b>{f.value}</b><span>{f.label}</span></div>)}</div>}
+      </section>
+    )}
+
+    {pg.features.length > 0 && (
+      <section id="features">
+        {pg.features.map((f, i) => (
+          <article class="feature">
+            <div class="txt"><p class="n">{pad(i + 1)}</p><h2>{f.title}</h2><p>{f.text}</p></div>
+            <figure><div class="shot"><img src={f.image} alt={f.alt} loading="lazy" /></div>{f.caption && <figcaption>{f.caption}</figcaption>}</figure>
+          </article>
+        ))}
+      </section>
+    )}
+
+    {pg.start && (
+      <section class="start" id="start">
+        <div><p class="lbl">Get started</p><h2>{pg.start.title}</h2></div>
+        <div>
+          <div class="code"><pre set:html={codeHtml}></pre><button class="copy" type="button" data-copy={code}>Copy</button></div>
+          {pg.start.notes.length > 0 && <div class="reqs">{pg.start.notes.map((n) => <div><b>{n.title}</b>{n.text}</div>)}</div>}
+        </div>
+      </section>
+    )}
+
+    <section class="next">
+      <a class="back" href="/#work">← Index of work</a>
+      <a class="go" href={next.data.page ? `/${next.id}` : "/#work"}><span class="lbl">Next · {pad(nextIndex + 1)}</span><b>{next.data.name}</b></a>
+    </section>
+    <footer class="foot"><span>{site.footer.left}</span><span>{site.footer.right}</span></footer>
+  </main>
+
+  <script type="application/json" id="hero-data" set:html={JSON.stringify(v)}></script>
+  <script>import "../scripts/hero";</script>
+</Site>

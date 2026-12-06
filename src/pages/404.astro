@@ -1,0 +1,23 @@
+---
+import Site from "../layouts/Site.astro";
+import { site } from "../site.config";
+---
+<Site title={`Not found · ${site.name}`} description="This page doesn't exist.">
+  <main class="nf">
+    <a class="mark" href="/">{site.wordmark}</a>
+    <div>
+      <p class="lbl nf-code">404</p>
+      <h1>Not here.</h1>
+      <p class="sub">This page doesn't exist, or it moved when the site was rebuilt.</p>
+      <a class="back" href="/">Back to the index of work</a>
+    </div>
+  </main>
+</Site>
+<style>
+  .nf { min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding: 26px var(--gut) 40px; }
+  .nf-code { color: var(--acc); }
+  h1 { margin: 14px 0 0; font-weight: 500; font-size: clamp(56px, 10vw, 160px); line-height: 0.9; letter-spacing: -0.055em; }
+  .sub { margin: 22px 0 0; font-size: clamp(18px, 1.6vw, 22px); color: var(--mid); max-width: 34ch; }
+  .back { display: inline-block; margin-top: 30px; font-size: 15px; border-bottom: 1px solid rgba(242, 242, 238, 0.3); padding-bottom: 2px; }
+  .back:hover { color: var(--acc); border-color: var(--acc); }
+</style>

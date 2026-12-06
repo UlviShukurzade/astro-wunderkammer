@@ -1,0 +1,26 @@
+---
+// The header on every page: wordmark, a line in the middle (the statement on the homepage,
+// where you are on other pages), the menu and the local clock.
+import { site } from "../site.config";
+
+interface Props {
+  /** On the homepage, links stay on the page. */
+  home?: boolean;
+  /** On other pages: what to show after "Index of work /". */
+  here?: string;
+}
+const { home = false, here } = Astro.props;
+const base = home ? "" : "/";
+---
+<header class="top">
+  <a class="mark" href={home ? "#" : "/"}>{site.wordmark}</a>
+  {home ? (
+    <p class="statement"><b>{site.statement.bold}</b> {site.statement.rest}</p>
+  ) : (
+    <p class="crumb"><a href="/#work">Index of work</a> / <b>{here}</b></p>
+  )}
+  <nav class="nav">
+    <a href={`${base}#work`}>Work</a><a href={`${base}#about`}>About</a><a href={`${base}#contact`}>Contact</a>
+    <span class="clock" data-clock data-tz={site.clock.timeZone} data-label={site.clock.label}>{site.clock.label} --:--</span>
+  </nav>
+</header>
